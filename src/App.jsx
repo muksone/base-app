@@ -1,5 +1,6 @@
 import { BlockTicker } from './components/BlockTicker'
 import { SendEth } from './components/SendEth'
+import { NetworkStats } from './components/NetworkStats'
 import { useAccount, useBalance, useConnect, useDisconnect, useChainId, useSwitchChain } from 'wagmi'
 import { base, baseSepolia } from 'wagmi/chains'
 import { formatEther } from 'viem'
@@ -98,6 +99,8 @@ function App() {
                 </div>
               )}
             </div>
+
+            <NetworkStats />
 
             {isOnBase && (
               <div className="card">
