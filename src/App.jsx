@@ -2,6 +2,7 @@ import { BlockTicker } from './components/BlockTicker'
 import { SendEth } from './components/SendEth'
 import { NetworkStats } from './components/NetworkStats'
 import { TxHistory, useTxHistory } from './components/TxHistory'
+import { AddressLabel } from './components/AddressLabel'
 import { useAccount, useBalance, useConnect, useDisconnect, useChainId, useSwitchChain } from 'wagmi'
 import { base, baseSepolia } from 'wagmi/chains'
 import { formatEther } from 'viem'
@@ -71,7 +72,7 @@ function App() {
               <div className="info-row">
                 <span className="label">Address</span>
                 <span className="value mono">
-                  {address?.slice(0, 6)}...{address?.slice(-4)}
+                  <AddressLabel address={address} />
                 </span>
               </div>
 

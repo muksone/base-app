@@ -158,3 +158,6 @@ body {
 .tx-badge-pending   { background: #2d1a00; color: var(--warning); }
 .tx-badge-confirmed { background: #052e16; color: var(--success); }
 .tx-badge-failed    { background: #2d0a0a; color: #f87171; }
+
+/* Address label */
+.address-label { font-family: monospace; font-size: 13px; cursor: default; }
