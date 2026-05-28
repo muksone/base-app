@@ -142,3 +142,19 @@ body {
 .tx-success p { font-weight: 600; }
 .link-plain { color: var(--blue); font-size: 13px; text-decoration: none; }
 .link-plain:hover { text-decoration: underline; }
+
+/* Tx history */
+.tx-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.tx-item { display: flex; align-items: center; gap: 10px; }
+.tx-status-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.tx-status-dot.pending  { background: var(--warning); }
+.tx-status-dot.confirmed { background: var(--success); }
+.tx-status-dot.failed   { background: #f87171; }
+.tx-hash { color: var(--blue); font-family: monospace; font-size: 13px; text-decoration: none; flex: 1; }
+.tx-hash:hover { text-decoration: underline; }
+.tx-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.tx-badge-pending   { background: #2d1a00; color: var(--warning); }
+.tx-badge-confirmed { background: #052e16; color: var(--success); }
+.tx-badge-failed    { background: #2d0a0a; color: #f87171; }

@@ -1,6 +1,7 @@
 import { BlockTicker } from './components/BlockTicker'
 import { SendEth } from './components/SendEth'
 import { NetworkStats } from './components/NetworkStats'
+import { TxHistory, useTxHistory } from './components/TxHistory'
 import { useAccount, useBalance, useConnect, useDisconnect, useChainId, useSwitchChain } from 'wagmi'
 import { base, baseSepolia } from 'wagmi/chains'
 import { formatEther } from 'viem'
@@ -11,6 +12,7 @@ function App() {
   const { disconnect } = useDisconnect()
   const chainId = useChainId()
   const { switchChain } = useSwitchChain()
+  const { txList, recordTx, updateTx } = useTxHistory()
 
   const { data: balance } = useBalance({
     address,
@@ -132,7 +134,8 @@ function App() {
             )}
           </div>
 
-          {isOnBase && <SendEth />}
+          {isOnBase && <SendEth onTx={recordTx} onTxUpdate={updateTx} />}
+          {txList.length > 0 && <TxHistory txList={txList} />}
         )}
       </main>
     </div>

@@ -1,14 +1,17 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useSendTransaction, useWaitForTransactionReceipt } from 'wagmi'
 import { parseEther, isAddress } from 'viem'
 
-export function SendEth() {
+export function SendEth({ onTx, onTxUpdate }) {
   const [to, setTo] = useState('')
   const [amount, setAmount] = useState('')
   const [error, setError] = useState('')
 
   const { sendTransaction, data: hash, isPending, reset } = useSendTransaction()
   const { isLoading: isConfirming, isSuccess } = useWaitForTransactionReceipt({ hash })
+
+  useEffect(() => { if (hash) onTx?.(hash) }, [hash])
+  useEffect(() => { if (isSuccess && hash) onTxUpdate?.(hash, 'confirmed') }, [isSuccess])
 
   function handleSend(e) {
     e.preventDefault()
