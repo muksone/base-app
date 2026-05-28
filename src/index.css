@@ -103,3 +103,20 @@ body {
   border: 1px solid var(--border);
 }
 .btn-outline:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+
+/* Block ticker */
+.block-ticker {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--text-muted);
+}
+.pulse-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--success);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.block-label { color: var(--text-muted); }
+.block-number { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }

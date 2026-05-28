@@ -1,3 +1,4 @@
+import { BlockTicker } from './components/BlockTicker'
 import { useAccount, useBalance, useConnect, useDisconnect, useChainId, useSwitchChain } from 'wagmi'
 import { base, baseSepolia } from 'wagmi/chains'
 import { formatEther } from 'viem'
@@ -27,6 +28,7 @@ function App() {
           </svg>
           <span>Base App</span>
         </div>
+        <BlockTicker />
         {isConnected && (
           <button className="btn btn-outline" onClick={() => disconnect()}>
             Disconnect
