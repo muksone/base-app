@@ -1,4 +1,5 @@
 import { BlockTicker } from './components/BlockTicker'
+import { SendEth } from './components/SendEth'
 import { useAccount, useBalance, useConnect, useDisconnect, useChainId, useSwitchChain } from 'wagmi'
 import { base, baseSepolia } from 'wagmi/chains'
 import { formatEther } from 'viem'
@@ -127,6 +128,8 @@ function App() {
               </div>
             )}
           </div>
+
+          {isOnBase && <SendEth />}
         )}
       </main>
     </div>
